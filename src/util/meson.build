@@ -335,10 +335,10 @@ _libxmlconfig = static_library(
     c_msvc_compat_args,
     c_xmlconfig_arg,
     '-DSYSCONFDIR="@0@"'.format(
-      join_paths(get_option('prefix'), get_option('sysconfdir'))
+      with_platform_android ? '/vendor/etc' : join_paths(get_option('prefix'), get_option('sysconfdir'))
     ),
     '-DDATADIR="@0@"'.format(
-      join_paths(get_option('prefix'), get_option('datadir'))
+      with_platform_android ? '/data/vendor' : join_paths(get_option('prefix'), get_option('datadir'))
     ),
   ],
   gnu_symbol_visibility : 'hidden',
